@@ -20,7 +20,7 @@ import { ExternalLink } from '@/components/ExternalLink'
 import { BackToTopButton } from '@/components/BackToTop'
 import { lightFormat } from 'date-fns'
 import { AdBlock } from '@/components/Ads'
-import { lxgw_wenkai_tc } from '@/app/fonts'
+import SectionHeading from '@/components/SectionHeading'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -48,47 +48,74 @@ export default async function PostDetail(props: Props) {
   return (
     <>
       <article
-        className={`${COMMON_PROSE_CLASS_NAME} ${MJX_CLASS_NAME} lg:prose-h1:text-center prose-pre:relative prose-pre:border prose-pre:border-solid prose-pre:border-border ${lxgw_wenkai_tc.className}`}
+        className={`${COMMON_PROSE_CLASS_NAME} ${MJX_CLASS_NAME} pt-10 lg:pt-14 prose-pre:relative prose-pre:border prose-pre:border-solid prose-pre:border-line`}
       >
-        <header>
-          <h1>{title}</h1>
-          <div className="not-prose flex flex-col justify-center items-start gap-2 lg:gap-4 lg:items-center lg:flex-row text-secondary-foreground mx-auto my-6">
-            <span className="text-center">
-              起筆於：
-              <time dateTime={createdAt}>
+        <header className="not-prose mb-10 border-b border-line pb-8">
+          {series && (
+            <p className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
+              <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+              {series}
+            </p>
+          )}
+
+          <h1 className="mt-4 font-display text-[2rem] font-bold leading-[1.28] tracking-[0.01em] text-balance sm:text-[2.5rem]">
+            {title}
+          </h1>
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted-foreground">
+            <span>
+              起筆
+              <time
+                dateTime={createdAt}
+                className="ml-1.5 font-mono tracking-[0.04em]"
+              >
                 {lightFormat(new Date(createdAt), 'yyyy-MM-dd')}
               </time>
             </span>
-            <span className="text-center">
-              發佈於：
-              <time dateTime={publishedAt}>
+            <span aria-hidden className="hidden text-line-strong sm:inline">
+              /
+            </span>
+            <span>
+              發佈
+              <time
+                dateTime={publishedAt}
+                className="ml-1.5 font-mono tracking-[0.04em]"
+              >
                 {lightFormat(new Date(publishedAt), 'yyyy-MM-dd')}
               </time>
             </span>
-            <span className="text-center">
-              文集：
-              <Link href="/series" className={COMMON_LINK_CLASS_NAME}>
-                {series}
-              </Link>
-            </span>
           </div>
         </header>
+
         <PostContent post={post} />
-        <BackToTopButton />
       </article>
+
+      <BackToTopButton />
+
       <Divider>EOF</Divider>
-      <div className="text-center font-medium">
+
+      <div className="my-10 text-center">
         <Link
-          className="text-foreground/80 hover:text-foreground"
           href="/sponsor"
+          className="group inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-[13px] text-muted-foreground transition-colors hover:border-line-strong hover:text-foreground"
         >
-          文章有帮助？为我充个
-          <Lightning />吧
+          文章有幫助？為我充個電
+          <Lightning />
         </Link>
       </div>
+
       <Copyright slug={slug} title={title} />
-      <AdBlock />
-      <Comment />
+
+      <div className="my-10">
+        <AdBlock />
+      </div>
+
+      <section className="mt-14">
+        <SectionHeading title="評論" />
+        <div className="mt-5">
+          <Comment />
+        </div>
+      </section>
     </>
   )
 }

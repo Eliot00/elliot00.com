@@ -3,26 +3,15 @@
 import { ArrowUpIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-const BASE_CN =
-  'flex items-center fixed bottom-8 end-4 z-50 rounded-md bg-background/35 bg-clip-padding backdrop-blur-lg'
-const MD_BASE_CN = 'md:sticky md:ms-auto'
-const ANIMATE_CN = 'transition duration-500 ease-in-out'
-const VISIBLE_CN = 'translate-y-0 opacity-100'
-const INVISIBLE_CN = 'translate-y-14 opacity-0'
-
 export function BackToTopButton() {
   const [isVisible, setIsVisible] = useState(false)
 
   const handleScroll = () => {
-    if (window.scrollY > 100) {
-      setIsVisible(true)
-    } else {
-      setIsVisible(false)
-    }
+    setIsVisible(window.scrollY > 320)
   }
 
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
@@ -32,12 +21,17 @@ export function BackToTopButton() {
   return (
     <button
       type="button"
-      className={`${BASE_CN} ${MD_BASE_CN} ${ANIMATE_CN} ${isVisible ? VISIBLE_CN : INVISIBLE_CN}`}
+      aria-label="回到頂部"
+      className={`fixed bottom-6 right-5 z-50 grid size-10 place-items-center rounded-full border border-line bg-background/80 text-muted-foreground shadow-sm backdrop-blur transition-all duration-300 ease-out hover:border-line-strong hover:text-foreground sm:right-8 ${
+        isVisible
+          ? 'translate-y-0 opacity-100'
+          : 'pointer-events-none translate-y-3 opacity-0'
+      }`}
       onClick={() => {
         window.scrollTo({ top: 0, behavior: 'smooth' })
       }}
     >
-      <ArrowUpIcon size="1em" /> Back To Top
+      <ArrowUpIcon className="size-4" />
     </button>
   )
 }

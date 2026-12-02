@@ -1,13 +1,11 @@
-import PostsList from '@/components/PostsList'
 import { allPosts } from '@docube/generated'
-import { compareDesc } from 'date-fns'
-import ProjectsWall from '@/components/ProjectLink'
-import ReadMore from '@/components/ReadMore'
-import { AdBlock } from '@/components/Ads'
-import { Separator } from '@/components/Divider'
+import { compareDesc, lightFormat } from 'date-fns'
 import Link from 'next/link'
-import { RssIcon } from 'lucide-react'
-import { lxgw_wenkai_tc } from '@/app/fonts'
+import { ArrowRight, RssIcon } from 'lucide-react'
+import PostsList from '@/components/PostsList'
+import ProjectsWall from '@/components/ProjectLink'
+import SectionHeading from '@/components/SectionHeading'
+import { AdBlock } from '@/components/Ads'
 
 export default function Home() {
   const posts = allPosts
@@ -15,28 +13,76 @@ export default function Home() {
       compareDesc(new Date(a.publishedAt), new Date(b.publishedAt))
     )
     .slice(0, 5)
+
+  const lastUpdated = posts[0]
+    ? lightFormat(new Date(posts[0].publishedAt), 'yyyy-MM-dd')
+    : undefined
+
   return (
-    <>
-      <Separator />
-      <section className={`${lxgw_wenkai_tc.className} my-4`}>
-        <h1 className="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
+    <div className="pb-2">
+      <section className="pb-12 pt-12 sm:pb-16 sm:pt-20">
+        <p className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.32em] text-muted-foreground">
+          <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+          自由軟件創作者
+        </p>
+
+        <h1 className="mt-5 font-display text-[2.75rem] font-bold leading-[1.08] tracking-[0.02em] sm:text-6xl">
           編碼與禪
         </h1>
-        <Link href="/rss" className="inline-block mx-4 text-primary">
-          <RssIcon className="scale-125 stroke-accent stroke-3" />
-        </Link>
-        <p>自由軟件創作者</p>
-      </section>
-      <Separator />
-      <section className="my-4">
-        <PostsList title="文字" posts={posts} />
-        <div className="text-center my-2">
-          <ReadMore href="/posts" />
+
+        <p className="mt-5 max-w-md text-[15px] leading-[1.9] text-muted-foreground">
+          致虛極，守靜篤。這裡記錄編程、開源工具，以及生活裡值得留下的片段。
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Link
+            href="/posts"
+            className="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-[13px] tracking-[0.02em] text-background transition-colors hover:bg-foreground/85"
+          >
+            閱讀文章
+            <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </Link>
+          <a
+            href="/rss.xml"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-[13px] text-muted-foreground transition-colors hover:border-line-strong hover:text-foreground"
+          >
+            <RssIcon className="size-3.5" />
+            RSS 訂閱
+          </a>
         </div>
+
+        {lastUpdated && (
+          <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground/80">
+            Since 2020
+            <span aria-hidden className="mx-2">
+              ·
+            </span>
+            最近更新 {lastUpdated}
+          </p>
+        )}
       </section>
-      <AdBlock />
-      <section className="my-4">
-        <h2 className="font-medium text-2xl underline decoration-2">代码</h2>
+
+      <PostsList
+        title="文字"
+        posts={posts}
+        action={{ href: '/posts', text: '全部文章' }}
+      />
+
+      <div className="my-10">
+        <AdBlock />
+      </div>
+
+      <section>
+        <SectionHeading
+          title="代碼"
+          action={{
+            href: 'https://github.com/Eliot00?tab=repositories',
+            text: 'GitHub',
+            external: true,
+          }}
+        />
         <ProjectsWall
           projects={[
             {
@@ -56,11 +102,7 @@ export default function Home() {
             },
           ]}
         />
-        <div className="my-2">
-          <ReadMore href="https://github.com/Eliot00?tab=repositories" />
-        </div>
       </section>
-      <Separator />
-    </>
+    </div>
   )
 }

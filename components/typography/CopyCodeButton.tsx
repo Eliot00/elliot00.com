@@ -1,5 +1,6 @@
 'use client'
 
+import { Check, Copy } from 'lucide-react'
 import { type PropsWithoutRef, useState } from 'react'
 
 export default function CopyCodeButton({
@@ -18,12 +19,20 @@ export default function CopyCodeButton({
 
   return (
     <button
-      className="absolute right-4 top-0 -translate-y-1/2 py-1 px-2 rounded-sm bg-secondary hover:bg-secondary/80 text-xs"
-      title="Copy code"
-      aria-label="Copy code"
+      className="absolute right-3 top-0 inline-flex -translate-y-1/2 items-center gap-1.5 rounded-full border border-line bg-background/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground backdrop-blur transition-colors hover:border-line-strong hover:text-foreground"
+      title="複製代碼"
+      aria-label="複製代碼"
       onClick={copy}
     >
-      {isCopied ? 'Copied' : 'Copy'}
+      {isCopied ? (
+        <>
+          <Check className="size-3 text-primary" /> Copied
+        </>
+      ) : (
+        <>
+          <Copy className="size-3" /> Copy
+        </>
+      )}
     </button>
   )
 }

@@ -20,7 +20,21 @@ export default async function TaggedPosts(props: Props) {
     notFound()
   }
 
-  return <PostsList title={tag} posts={posts} />
+  return (
+    <div className="pt-10">
+      <header className="mb-10">
+        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+          Tag
+        </p>
+        <h1 className="mt-3 font-display text-3xl tracking-[0.02em]">#{tag}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          共 {posts.length} 篇
+        </p>
+      </header>
+
+      <PostsList posts={posts} />
+    </div>
+  )
 }
 
 export async function generateStaticParams() {

@@ -3,44 +3,207 @@
 
 :root {
   color-scheme: light dark;
-  --background: oklch(0.994 0 285);
-  --foreground: oklch(0.2742 0.0023 325.64);
-  --primary: oklch(0.5137 0.129959 245.2369);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --border: oklch(0.92 0.0049 230);
-  --separator: oklch(0.88 0.0049 236);
+
+  /* 纸与墨 */
+  --background: oklch(0.986 0.006 85);
+  --foreground: oklch(0.238 0.012 70);
+  --surface: oklch(0.968 0.007 85);
+  --surface-strong: oklch(0.944 0.009 85);
+  --muted: oklch(0.955 0.006 85);
+  --muted-foreground: oklch(0.512 0.012 75);
+  --line: oklch(0.902 0.009 82);
+  --line-strong: oklch(0.83 0.012 82);
+
+  /* 朱砂 */
+  --primary: oklch(0.525 0.155 30);
+  --primary-soft: oklch(0.946 0.032 42);
+
+  --secondary: oklch(0.96 0.006 85);
+  --secondary-foreground: oklch(0.32 0.012 70);
+  --border: var(--line);
+  --separator: var(--line);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.19 0.01 265);
+    --foreground: oklch(0.915 0.008 85);
+    --surface: oklch(0.228 0.011 265);
+    --surface-strong: oklch(0.262 0.012 265);
+    --muted: oklch(0.24 0.01 265);
+    --muted-foreground: oklch(0.672 0.012 80);
+    --line: oklch(0.312 0.012 265);
+    --line-strong: oklch(0.39 0.014 265);
+
+    --primary: oklch(0.755 0.135 52);
+    --primary-soft: oklch(0.3 0.05 45);
+
+    --secondary: oklch(0.26 0.011 265);
+    --secondary-foreground: oklch(0.9 0.008 85);
+    --border: var(--line);
+    --separator: var(--line);
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
   --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-separator: var(--separator);
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+  --font-serif:
+    var(--font-wenkai), ui-serif, 'Songti SC', 'Noto Serif CJK SC', serif;
+  --font-display:
+    var(--font-wenkai), ui-serif, 'Songti SC', 'Noto Serif CJK SC', serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono',
+    monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.2744 0.031 268.43);
-    --foreground: oklch(0.9455 0.0087 264.52);
-    --primary: oklch(0.7023 0.200362 45.0447);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --border: oklch(0.35 0.0049 230);
-    --separator: oklch(0.33 0.0049 236);
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-underline-position: from-font;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--primary) 26%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+/* 正文排版：颜色跟随主题令牌，不依赖 prose-invert */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--line-strong);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--line-strong);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-th-borders: var(--line-strong);
+  --tw-prose-td-borders: var(--line);
+}
+
+.prose :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+  scroll-margin-top: 6rem;
+}
+
+.prose :where(p, li) {
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+
+.prose :where(blockquote) {
+  border-left-width: 2px;
+  font-style: normal;
+}
+
+.prose :where(blockquote p:first-of-type)::before,
+.prose :where(blockquote p:last-of-type)::after {
+  content: none;
+}
+
+.prose :where(hr) {
+  margin-block: 3.5rem;
+}
+
+.prose :where(a) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklch, var(--primary) 40%, transparent);
+  transition: text-decoration-color 200ms ease;
+}
+
+.prose :where(a:hover) {
+  text-decoration-color: var(--primary);
+}
+
+.prose :where(:not(pre) > code) {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  padding: 0.1em 0.35em;
+  font-weight: 400;
+  font-size: 0.875em;
+}
+
+.prose :where(:not(pre) > code)::before,
+.prose :where(:not(pre) > code)::after {
+  content: none;
+}
+
+.prose :where(pre) {
+  border-radius: 0.6rem;
+}
+
+.prose :where(img) {
+  border-radius: 0.5rem;
+}
+
+.prose :where(table) {
+  font-size: 0.9em;
+}
+
+/* 细微的滚动条，避免亮色滚动条破坏整体感 */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--line-strong);
+    border: 3px solid var(--background);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
 }

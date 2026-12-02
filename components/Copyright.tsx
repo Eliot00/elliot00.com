@@ -5,50 +5,48 @@ interface Props {
   title: string
 }
 
+const ROW_CLASS = 'grid gap-1 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-3'
+
 const Copyright: React.FC<Props> = ({ slug, title }) => {
   const selfUrl = `https://elliot00.com/posts/${slug}`
+
   return (
-    <div className="bg-yellow-50 p-4 rounded-sm flex items-start text-yellow-600 my-4 shadow-md mx-auto">
-      <div className="text-lg">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="fill-current w-5 pt-1"
-          viewBox="0 0 24 24"
-        >
-          <path d="M12 1l-12 22h24l-12-22zm-1 8h2v7h-2v-7zm1 11.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z" />
-        </svg>
+    <aside className="my-8 rounded-xl border border-line bg-surface/60 p-5">
+      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
+        <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+        版權聲明
       </div>
-      <div className=" px-3">
-        <div className="text-yellow-800 font-semibold tracking-wider">
-          版权声明
+
+      <dl className="mt-4 space-y-1.5 text-[13px] leading-relaxed">
+        <div className={ROW_CLASS}>
+          <dt className="text-muted-foreground">標題</dt>
+          <dd className="text-foreground/85">{title}</dd>
         </div>
-        <ul className="pt-2">
-          <li>
-            <span>标题：</span>
-            <span className="text-gray-700">{title}</span>
-          </li>
-          <li>
-            <span>作者：</span>
-            <span className="text-gray-700">Elliot</span>
-          </li>
-          <li>
-            <span>链接：</span>
-            <span className="text-gray-700">{selfUrl}</span>
-          </li>
-          <li>
-            <span>许可协议：</span>
-            <span className="text-gray-700">
-              <a
-                href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
-                className="link hover:underline"
-              >
-                署名-非商业性使用-相同方式共享 4.0 国际
-              </a>
-            </span>
-          </li>
-        </ul>
-      </div>
-    </div>
+        <div className={ROW_CLASS}>
+          <dt className="text-muted-foreground">作者</dt>
+          <dd className="text-foreground/85">Elliot</dd>
+        </div>
+        <div className={ROW_CLASS}>
+          <dt className="text-muted-foreground">連結</dt>
+          <dd className="break-all font-mono text-xs text-foreground/70">
+            {selfUrl}
+          </dd>
+        </div>
+        <div className={ROW_CLASS}>
+          <dt className="text-muted-foreground">授權</dt>
+          <dd>
+            <a
+              href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
+            >
+              署名-非商业性使用-相同方式共享 4.0 国际
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </aside>
   )
 }
 
