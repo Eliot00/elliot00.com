@@ -1,4 +1,4 @@
-import { allPosts } from '@docube/generated'
+import { allPosts, type Post } from '@docube/generated'
 import { compareDesc } from 'date-fns'
 
 export const POSTS_PER_PAGE = 10
@@ -22,5 +22,23 @@ export function getPostsPage(page: number) {
     page: currentPage,
     totalPages,
     totalPosts,
+  }
+}
+
+export function getAdjacentPosts(slug: string): {
+  previous: Post | null
+  next: Post | null
+} {
+  const posts = getSortedPosts()
+  const index = posts.findIndex((post) => post._meta.slug === slug)
+
+  if (index === -1) {
+    return { previous: null, next: null }
+  }
+
+  return {
+    // 列表按时间倒序：上一篇更早，下一篇更新
+    previous: index < posts.length - 1 ? posts[index + 1] : null,
+    next: index > 0 ? posts[index - 1] : null,
   }
 }

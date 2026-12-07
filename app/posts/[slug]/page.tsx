@@ -21,6 +21,7 @@ import { BackToTopButton } from '@/components/BackToTop'
 import { lightFormat } from 'date-fns'
 import { AdBlock } from '@/components/Ads'
 import SectionHeading from '@/components/SectionHeading'
+import PostNav from '@/components/PostNav'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -105,6 +106,8 @@ export default async function PostDetail(props: Props) {
       </div>
 
       <Copyright slug={slug} title={title} />
+
+      <PostNav slug={slug} />
 
       <div className="my-10">
         <AdBlock />
