@@ -34,7 +34,7 @@
     "oxlint": "^1.76.0",
     "postcss": "^8.5.23",
     "prettier": "^3.9.6",
-    "probe-image-size": "^7.3.0",
+    "probe-image-size": "^7.5.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-callouts": "^2.2.0",
     "rehype-mathjax": "^7.1.0",
